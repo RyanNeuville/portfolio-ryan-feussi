@@ -1,5 +1,5 @@
 import {
-  Backpack,
+  ArrowBigUp,
   Binary,
   BriefcaseBusiness,
   CurlyBraces,
@@ -7,18 +7,24 @@ import {
   Home,
   Info,
   Linkedin,
+  Mail,
   Youtube,
 } from "lucide-react";
-
+import { motion } from "motion/react";
 const Navbar = () => {
   return (
     <div
       className="flex justify-center md:justify-between items-start p-4"
       id="Home"
     >
-      <div className="flex items-center gap-2 flex-col">
+      <motion.div
+        className="flex items-center gap-2 flex-col"
+        initial={{ opacity: 0, y: -50 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5 }}
+      >
         <a
-          href="#"
+          href="#Home"
           className="flex font-bold text-3xl md:text-xl items-center flex-col gap-2"
         >
           <span className="flex items-center">
@@ -29,7 +35,11 @@ const Navbar = () => {
         </a>
         <ul className="flex items-center gap-1 ml-2">
           <li className="hover:text-accent hover:border-dashed hover:border-accent btn btn-ghost">
-            <a href="#" target="_blank" rel="noopener noreferrer">
+            <a
+              href="https://www.linkedin.com/in/ryan-neuville-feukouo-feussi-221012342/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <Linkedin />
             </a>
           </li>
@@ -52,8 +62,13 @@ const Navbar = () => {
             </a>
           </li>
         </ul>
-      </div>
-      <ul className="hidden md:flex space-x-4">
+      </motion.div>
+      <motion.ul
+        className="hidden md:flex space-x-2"
+        initial={{ opacity: 0, y: 50 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5 }}
+      >
         <li>
           <a
             href="#Home"
@@ -86,10 +101,26 @@ const Navbar = () => {
             Projets
           </a>
         </li>
-      </ul>
+        <li>
+          <a
+            href="mailto:neuvilleryan123@gmail.com"
+            className="btn btn-ghost hover:bg-accent hover:text-black tooltip"
+            data-tip="Contactez-moi"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Mail className="w-5 h-5" />
+          </a>
+        </li>
+      </motion.ul>
 
       {/* navbar mobile  */}
-      <div className="md:hidden fixed bottom-0 z-50">
+      <motion.div
+        className="md:hidden fixed bottom-0 z-50"
+        initial={{ opacity: 0, y: 50 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5 }}
+      >
         <ul className="flex w-full bg-base-300 px-2 py-2 rounded-tl-3xl rounded-tr-3xl border">
           <li>
             <a
@@ -127,8 +158,26 @@ const Navbar = () => {
               <CurlyBraces />
             </a>
           </li>
+          <li>
+            <a
+              href="mailto:neuvilleryan123@gmail.com"
+              className="btn btn-ghost hover:bg-accent hover:text-black tooltip"
+              data-tip="Contactez-moi"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Mail className="w-5 h-5" />
+            </a>
+          </li>
         </ul>
-      </div>
+      </motion.div>
+
+      <a
+        href="#Home"
+        className="fixed bottom-5 hidden md:block right-5 z-50 bg-base-300 text-accent border-accent border p-2 rounded-full hover:bg-accent hover:text-base-300"
+      >
+        <ArrowBigUp />
+      </a>
     </div>
   );
 };

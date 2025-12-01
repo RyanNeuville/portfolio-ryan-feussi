@@ -8,38 +8,62 @@ const Home = () => {
       <div className="w-full h-[350px] overflow-hidden absolute">
         <motion.img
           src="src/assets/techno/react.png"
-          animate={{ rotate: 360 }}
-          transition={{ duration: 1 }}
+          initial={{ opacity: 0, y: 50 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
           className="floating-icon absolute w-12 top-[20%] left-[10%]"
         />
 
-        <img
+        <motion.img
           src="src/assets/techno/postgresql.svg"
+          initial={{ opacity: 0, y: 50 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
           className="floating-icon absolute w-10 top-[40%] left-[70%] rotate-2 animate-spin animation-delay-500"
         />
 
-        <img
+        <motion.img
           src="src/assets/techno/docker.svg"
+          initial={{ opacity: 0, y: 50 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
           className="floating-icon absolute w-12 top-[70%] left-[30%] animation-delay-2000"
         />
 
-        <img
+        <motion.img
           src="src/assets/techno/github.png"
+          initial={{ opacity: 0, y: 50 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
           className="floating-icon absolute w-10 top-[50%] left-[85%] animation-delay-500"
         />
 
-        <img
+        <motion.img
+          initial={{ opacity: 0, y: 50 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
           src="src/assets/techno/tailwind.png"
           className="floating-icon absolute w-10 top-[10%] left-[50%] animation-delay-1000"
         />
 
-        <img
+        <motion.img
+          initial={{ opacity: 0, y: 60 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1.8 }}
+          viewport={{ once: true }}
           src="src/assets/techno/linux.png"
           className="floating-icon absolute w-12 top-[65%] left-[5%] animation-delay-2000"
         />
       </div>
 
-      <div className="flex flex-col justify-end">
+      <motion.div
+        className="flex flex-col justify-end"
+        initial={{ opacity: 0, x: 100 }}
+        animate={{ opacity: 1, x: 0 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        transition={{ duration: 1.8 }}
+        viewport={{ once: true }}
+      >
         <h1 className="text-5xl md:text-6xl font-bold text-center md:text-left">
           Bonjour , je suis{" "}
           <span>
@@ -69,18 +93,24 @@ const Home = () => {
         </p>
         <a
           href="mailto:neuvilleryan123@gmail.com"
-          className="btn btn-accent md:w-fit"
+          className="btn btn-accent md:w-fit cursor-pointer"
           target="_blank"
           rel="noopener noreferrer"
         >
           <Mail className="w-5 h-5" />
           Contactez-moi
         </a>
-      </div>
+      </motion.div>
 
-      <div className="md:ml-20 photo-wrapper">
+      <motion.div
+        className="md:ml-20 photo-wrapper"
+        initial={{ opacity: 0, x: -100 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        transition={{ duration: 1.8 }}
+        viewport={{ once: true }}
+      >
         <img src={image} alt="" />
-      </div>
+      </motion.div>
     </div>
   );
 };

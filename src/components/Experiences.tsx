@@ -16,6 +16,7 @@ import imgPhp from "../assets/techno/php.png";
 import freelancer from "../assets/companies/freelancer.png";
 import kozao from "../assets/companies/kozao.jpeg";
 import cij from "../assets/companies/cij.jpeg";
+import { motion } from "motion/react";
 
 const skills = [
   { id: 1, name: "HTML", image: imgHTML },
@@ -78,7 +79,11 @@ const Experiences = () => {
       <div className="flex flex-col-reverse md:flex-row">
         <div className="flex flex-wrap gap-4 justify-center w-full items-center md:w-1/3 mt-4 md:mt-0">
           {skills.map((skill) => (
-            <div
+            <motion.div
+              initial={{ opacity: 0, y: 60 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1.8 }}
+              viewport={{ once: true }}
               key={skill.id}
               className="flex justify-center items-center flex-col"
             >
@@ -90,12 +95,18 @@ const Experiences = () => {
                 />
               </div>
               <span className="mt-2 text-sm">{skill.name}</span>
-            </div>
+            </motion.div>
           ))}
         </div>
         <div className="md:ml-4 flex flex-col space-y-4">
           {experiences.map((experience) => (
-            <div className="flex flex-col bg-base-200 p-5 rounded-xl gap-2 shadow-lg">
+            <motion.div
+              className="flex flex-col bg-base-200 p-5 rounded-xl gap-2 shadow-lg"
+              initial={{ opacity: 0, x: 60 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 1.8 }}
+              viewport={{ once: true }}
+            >
               <div key={experience.id} className="flex items-center gap-3">
                 <img
                   src={experience.image}
@@ -114,7 +125,7 @@ const Experiences = () => {
                   <li key={index}>{description}</li>
                 ))}
               </ul>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>

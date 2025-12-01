@@ -1,6 +1,7 @@
 import Title from "./Title";
 import image from "../assets/img2.png";
 import { BrainCircuit, CalendarSync, LetterText } from "lucide-react";
+import { motion } from "motion/react";
 
 const aboutSections = [
   {
@@ -31,12 +32,22 @@ const About = () => {
     <div className="bg-base-300 p-10 mb-10 md:mb-32" id="About">
       <Title title="A Propos" />
       <div className="flex justify-center items-center">
-        <div className="md:ml-20 photo-wrapper hidden md:block">
+        <motion.div
+          className="md:ml-20 photo-wrapper hidden md:block"
+          initial={{ opacity: 0, y: -60 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1.8 }}
+          viewport={{ once: true }}
+        >
           <img src={image} alt="" />
-        </div>
+        </motion.div>
         <div className="md:ml-4 space-y-4">
           {aboutSections.map((section) => (
-            <div
+            <motion.div
+              initial={{ opacity: 0, y: 60 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1.8 }}
+              viewport={{ once: true }}
               key={section.id}
               className="flex flex-col md:flex-row items-center bg-base-100 p-4 rounded-xl shadow-black shadow"
             >
@@ -46,7 +57,7 @@ const About = () => {
                 <h2 className="text-xl font-bold mb-1">{section.title}</h2>
                 <p className="text-sm ">{section.description}</p>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>

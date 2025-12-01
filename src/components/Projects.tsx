@@ -6,6 +6,7 @@ import img3 from "../assets/projects/3.png";
 import img4 from "../assets/projects/4.png";
 import img5 from "../assets/projects/5.png";
 import img6 from "../assets/projects/6.png";
+import { motion } from "motion/react";
 
 import { Github, Video } from "lucide-react";
 
@@ -36,7 +37,7 @@ const projects = [
     title: "Gestion de Citations",
     description:
       "Application full-stack pour la gestion et l'affichage de citations, développée avec Next.js pour le frontend, Prisma comme ORM, et Supabase pour le backend et la base de données.",
-    technologies: ["Next.js", "Prisma", "Supabase"],
+    technologies: ["React", "Next.js", "Prisma", "Supabase"],
     demoLink: "http://citation-master-dev.vercel.app/",
     repoLink: "https://github.com/RyanNeuville/citation-master-dev.git",
     image: img3,
@@ -79,7 +80,11 @@ const Projects = () => {
       <Title title="Mes Projets" />
       <div className="grid md:grid-cols-3 gap-4">
         {projects.map((project) => (
-          <div
+          <motion.div
+            initial={{ opacity: 0, y: 60 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1.8 }}
+            viewport={{ once: true }}
             key={project.id}
             className="bg-base-300 p-5 h-fit rounded-xl shadow-lg"
           >
@@ -119,7 +124,7 @@ const Projects = () => {
                 <Github className="w-6" />
               </a>
             </div>
-          </div>
+          </motion.div>
         ))}
       </div>
     </div>
