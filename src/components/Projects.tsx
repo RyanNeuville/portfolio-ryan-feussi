@@ -16,7 +16,7 @@ const projects = [
     title: "Made in cameroon",
     description:
       "Une plateforme web dédiée à la promotion de produits et services camerounais, conçue avec des technologies web standards pour une interface utilisateur moderne et responsive.",
-    technologies: ["HTML", "Tailwind CSS", "JavaScript", "PHP"],
+    technologies: ["HTML", "Tailwind CSS", "JavaScript", "PHP", "MySQL"],
     demoLink: "#",
     repoLink: "https://github.com/RyanNeuville/made-in-cameroon.git",
     image: img1,
@@ -37,7 +37,7 @@ const projects = [
     title: "Gestion de Citations",
     description:
       "Application full-stack pour la gestion et l'affichage de citations, développée avec Next.js pour le frontend, Prisma comme ORM, et Supabase pour le backend et la base de données.",
-    technologies: ["React", "Next.js", "Prisma", "Supabase"],
+    technologies: ["React", "Tailwind CSS", "Next.js", "Prisma", "Supabase"],
     demoLink: "http://citation-master-dev.vercel.app/",
     repoLink: "https://github.com/RyanNeuville/citation-master-dev.git",
     image: img3,
@@ -67,7 +67,7 @@ const projects = [
     title: "Gestion de colis",
     description:
       "Système complet de gestion de colis, développé avec Next.js pour une expérience utilisateur fluide, Node.js pour la logique métier, Prisma pour l'interaction avec la base de données, et Supabase comme backend as a service.",
-    technologies: ["Next.js", "Prisma", "Node.js", "Supabase"],
+    technologies: ["Next.js", "Tailwind CSS", "Prisma", "Node.js", "Supabase"],
     demoLink: "#",
     repoLink: "https://github.com/RyanNeuville/track-it.git",
     image: img6,
