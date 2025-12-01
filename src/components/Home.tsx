@@ -2,12 +2,19 @@ import { Mail } from "lucide-react";
 import image from "../assets/img.png";
 import { motion } from "framer-motion";
 
+import imgReact from "../assets/techno/react.png";
+import imgPostgresql from "../assets/techno/postgresql.svg";
+import imgDocker from "../assets/techno/docker.svg";
+import imgGithub from "../assets/techno/github.png";
+import imgTailwind from "../assets/techno/tailwind.png";
+import imgLinux from "../assets/techno/linux.png";
+
 const Home = () => {
   return (
     <div className="flex flex-col-reverse md:flex-row justify-center items-center md:my-32 my-10">
       <div className="w-full h-[350px] overflow-hidden absolute">
         <motion.img
-          src="src/assets/techno/react.png"
+          src={imgReact}
           initial={{ opacity: 0, y: 50 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
@@ -15,7 +22,7 @@ const Home = () => {
         />
 
         <motion.img
-          src="src/assets/techno/postgresql.svg"
+          src={imgPostgresql}
           initial={{ opacity: 0, y: 50 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
@@ -23,7 +30,7 @@ const Home = () => {
         />
 
         <motion.img
-          src="src/assets/techno/docker.svg"
+          src={imgDocker}
           initial={{ opacity: 0, y: 50 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
@@ -31,7 +38,7 @@ const Home = () => {
         />
 
         <motion.img
-          src="src/assets/techno/github.png"
+          src={imgGithub}
           initial={{ opacity: 0, y: 50 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
@@ -42,7 +49,7 @@ const Home = () => {
           initial={{ opacity: 0, y: 50 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          src="src/assets/techno/tailwind.png"
+          src={imgTailwind}
           className="floating-icon absolute w-10 top-[10%] left-[50%] animation-delay-1000"
         />
 
@@ -51,7 +58,7 @@ const Home = () => {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.8 }}
           viewport={{ once: true }}
-          src="src/assets/techno/linux.png"
+          src={imgLinux}
           className="floating-icon absolute w-12 top-[65%] left-[5%] animation-delay-2000"
         />
       </div>
